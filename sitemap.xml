@@ -1,9 +1,19 @@
+---
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://akhil-krishnan.com/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-  </url>
+  </url>{% if site.posts.size > 0 %}
+  <url>
+    <loc>https://akhil-krishnan.com/writing/</loc>
+    <lastmod>{{ site.posts.first.date | date: "%Y-%m-%d" }}</lastmod>
+  </url>{% endif %}{% for post in site.posts %}
+  <url>
+    <loc>{{ post.url | absolute_url }}</loc>
+    <lastmod>{{ post.date | date: "%Y-%m-%d" }}</lastmod>
+  </url>{% endfor %}
 </urlset>

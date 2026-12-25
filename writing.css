@@ -1,0 +1,140 @@
+/* Pages under /writing/. Colours and fonts match the :root block in index.html. */
+:root {
+    --bg-primary: #0f0e0d;
+    --bg-glass: rgba(20, 19, 18, 0.7);
+    --text-primary: #f0ece4;
+    --text-body: #d3cec4;
+    --text-secondary: #a9a49a;
+    --accent-copper: #e8935a;
+    --accent-sand: #e5d5b5;
+    --border: rgba(255, 255, 255, 0.08);
+    --font-display: 'Bebas Neue', Impact, sans-serif;
+    --font-body: 'DM Sans', -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-body);
+    line-height: 1.75;
+    color: var(--text-body);
+    background: var(--bg-primary);
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--accent-copper); color: var(--bg-primary); }
+
+a { color: inherit; transition: color 0.3s; }
+a:hover { color: var(--accent-copper); }
+a:focus-visible { outline: 2px solid var(--accent-copper); outline-offset: 4px; }
+
+nav {
+    position: sticky;
+    top: 1.5rem;
+    z-index: 10;
+    width: fit-content;
+    margin: 1.5rem auto 0;
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    background: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+}
+
+nav a {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    text-decoration: none;
+}
+
+nav .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 1.7;
+    letter-spacing: 0.15em;
+    color: var(--text-primary);
+}
+
+main {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 6rem 1.5rem 5rem;
+}
+
+h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 9vw, 5rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--text-primary);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+}
+
+time {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--accent-copper);
+}
+
+/* A piece */
+.piece-header { margin-bottom: 3.5rem; }
+.piece-header time { display: block; margin-bottom: 1.25rem; }
+.piece-summary { margin-top: 1.5rem; font-size: 1.25rem; line-height: 1.6; color: var(--text-secondary); }
+
+.piece-body { font-size: 1.125rem; overflow-wrap: break-word; }
+.piece-body > * + * { margin-top: 1.5rem; }
+.piece-body h2, .piece-body h3 { color: var(--text-primary); line-height: 1.2; }
+.piece-body h2 { margin-top: 3.5rem; font-family: var(--font-display); font-size: 2rem; font-weight: 400; letter-spacing: 0.04em; }
+.piece-body h3 { margin-top: 2.5rem; font-size: 1.2rem; font-weight: 600; }
+.piece-body h2 + *, .piece-body h3 + * { margin-top: 1rem; }
+.piece-body strong { font-weight: 600; color: var(--text-primary); }
+.piece-body a { text-decoration-color: var(--accent-copper); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.piece-body blockquote { padding-left: 1.5rem; border-left: 2px solid var(--accent-copper); font-style: italic; color: var(--accent-sand); }
+.piece-body blockquote p + p { margin-top: 1rem; }
+.piece-body ul, .piece-body ol { padding-left: 1.5rem; }
+.piece-body li + li { margin-top: 0.5rem; }
+.piece-body li::marker { color: var(--accent-copper); }
+.piece-body img { display: block; max-width: 100%; height: auto; border-radius: 12px; }
+.piece-body hr { width: 4rem; margin: 3rem auto; border: 0; border-top: 1px solid var(--text-secondary); }
+.piece-body code { font-family: var(--font-mono); font-size: 0.85em; }
+.piece-body pre { overflow-x: auto; }
+.piece-body table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 1rem; }
+.piece-body th, .piece-body td { padding: 0.5rem 1rem 0.5rem 0; text-align: left; border-bottom: 1px solid var(--border); }
+.piece-body sup { font-size: 0.7em; line-height: 0; }
+.piece-body sup a, .piece-body .reversefootnote { color: var(--accent-copper); text-decoration: none; }
+.piece-body .footnotes { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border); font-size: 0.95rem; color: var(--text-secondary); }
+.piece-body :target { scroll-margin-top: 7rem; }
+
+.piece-more { margin-top: 5rem; padding-top: 2rem; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; }
+.piece-more a { color: var(--text-secondary); text-decoration: none; }
+.piece-more a:hover { color: var(--accent-copper); }
+
+/* The list of every piece */
+.piece-list { margin-top: 3.5rem; list-style: none; }
+.piece-list li { padding: 1.75rem 0; border-top: 1px solid var(--border); }
+.piece-list a { display: block; margin: 0.35rem 0; font-family: var(--font-display); font-size: 1.9rem; line-height: 1.15; letter-spacing: 0.04em; color: var(--text-primary); text-decoration: none; }
+.piece-list a:hover { color: var(--accent-copper); }
+.piece-list p, .piece-empty { color: var(--text-secondary); }
+.piece-empty { margin-top: 2rem; }
+
+footer { padding: 0 1.5rem 4rem; text-align: center; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-secondary); }
+
+@media (max-width: 768px) {
+    nav { top: 1rem; margin-top: 1rem; }
+    main { padding-top: 4rem; }
+    .piece-body { font-size: 1.0625rem; }
+}
+
+@media (prefers-reduced-motion: reduce) { a { transition: none; } }

@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -698,6 +700,24 @@
             margin-top: 0.75rem;
         }
 
+        /* Writing — weekly pieces; reuses the reading ledger */
+        .writing-pieces .reading-entry {
+            grid-template-columns: 5.5rem 1fr;
+        }
+
+        .writing-pieces .reading-author {
+            grid-column: 2;
+            font-style: normal;
+        }
+
+        .writing-all {
+            display: inline-block;
+            margin-top: 2rem;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--accent-copper);
+        }
+
         /* Reading */
         .reading-section .section-intro,
         .radio-section .section-intro {
@@ -1006,6 +1026,14 @@
                 grid-template-columns: 3.5rem 1fr;
             }
 
+            .writing-pieces .reading-entry {
+                grid-template-columns: 1fr;
+            }
+
+            .writing-pieces .reading-author {
+                grid-column: 1;
+            }
+
         }
 
         /* Focus states */
@@ -1287,6 +1315,41 @@
                 <p>Some entries are polished. Many are not. All are attempts at precision.</p>
             </div>
 
+            {% if site.posts.size > 0 %}
+            <div class="writing-pieces">
+                <div class="reading-block reading-now">
+                    <div class="reading-block-head">
+                        <span class="reading-tag" aria-hidden="true">// LATEST</span>
+                        <span class="reading-rule" aria-hidden="true"></span>
+                    </div>
+                    {% assign post = site.posts.first %}
+                    <div class="reading-entry reading-entry-now">
+                        <time class="reading-index" datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+                        <a href="{{ post.url }}" class="reading-title">{{ post.title | escape }}</a>
+                        {% if post.summary %}<span class="reading-author">{{ post.summary | escape }}</span>{% endif %}
+                    </div>
+                </div>
+                {% if site.posts.size > 1 %}
+                <div class="reading-block reading-fin">
+                    <div class="reading-block-head">
+                        <span class="reading-tag" aria-hidden="true">// EARLIER</span>
+                        <span class="reading-rule" aria-hidden="true"></span>
+                    </div>
+                    <ul class="reading-list" role="list">
+                        {% for post in site.posts offset: 1 limit: 4 %}
+                        <li class="reading-entry">
+                            <time class="reading-index" datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+                            <a href="{{ post.url }}" class="reading-title">{{ post.title | escape }}</a>
+                            {% if post.summary %}<span class="reading-author">{{ post.summary | escape }}</span>{% endif %}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+                {% if site.posts.size > 5 %}<a href="/writing/" class="writing-all">All writing →</a>{% endif %}
+            </div>
+            {% endif %}
+
             <div class="writing-collection">
                 <div class="collection-header">
                     <p class="collection-label">Early Work &bull; 2015–2019</p>
@@ -1333,10 +1396,12 @@
                 </div>
             </div>
 
+            {% if site.posts.size == 0 %}
             <div class="writing-ongoing">
                 <p class="collection-label">Ongoing</p>
                 <p class="collection-desc">More is coming.</p>
             </div>
+            {% endif %}
         </div>
     </section>
 
@@ -1495,6 +1560,7 @@
     <div class="mobile-nav" role="navigation" aria-label="Section navigation">
         <a href="#about" class="mobile-nav-link">About</a>
         <a href="#work" class="mobile-nav-link">Work</a>
+        <a href="#writing" class="mobile-nav-link">Writing</a>
         <a href="#contact" class="mobile-nav-link">Contact</a>
     </div>
 </body>

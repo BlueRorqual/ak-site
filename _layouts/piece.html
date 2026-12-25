@@ -1,0 +1,19 @@
+---
+layout: writing
+---
+<article>
+    <header class="piece-header">
+        <time datetime="{{ page.date | date: "%Y-%m-%d" }}">{{ page.date | date: "%-d %B %Y" }}</time>
+        <h1>{{ page.title | escape }}</h1>
+        {% if page.summary %}<p class="piece-summary">{{ page.summary | escape }}</p>{% endif %}
+    </header>
+    <div class="piece-body">
+{{ content }}
+    </div>
+</article>
+{% if page.previous or page.next %}
+<div class="piece-more">
+    {% if page.previous %}<a href="{{ page.previous.url }}">← {{ page.previous.title | escape }}</a>{% endif %}
+    {% if page.next %}<a href="{{ page.next.url }}">{{ page.next.title | escape }} →</a>{% endif %}
+</div>
+{% endif %}

@@ -1,0 +1,19 @@
+---
+layout: writing
+title: Writing
+summary: Essays and notes by Akhil Krishnan.
+---
+<h1>Writing</h1>
+{% if site.posts.size > 0 %}
+<ul class="piece-list" role="list">
+    {% for post in site.posts %}
+    <li>
+        <time datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%-d %B %Y" }}</time>
+        <a href="{{ post.url }}">{{ post.title | escape }}</a>
+        {% if post.summary %}<p>{{ post.summary | escape }}</p>{% endif %}
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="piece-empty">More is coming.</p>
+{% endif %}
