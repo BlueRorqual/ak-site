@@ -1,7 +1,7 @@
 # GitHub Pages builds this site with Jekyll. See README.md for adding a piece.
 title: Akhil Krishnan
 url: https://akhil-krishnan.com
-timezone: America/Vancouver
+timezone: America/Toronto
 permalink: /writing/:title/
 defaults:
   - scope:
